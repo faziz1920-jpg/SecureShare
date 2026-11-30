@@ -1,0 +1,50 @@
+
+==================================================
+VALIDATION APRES CORRECTION - VERSION FINALE
+==================================================
+
+Correction implementee :
+- Limitation a 5 tentatives incorrectes par compte.
+- Blocage temporaire de 60 secondes.
+- Stockage des tentatives dans SQLite.
+- Reinitialisation du compteur apres connexion reussie.
+
+Resultats observes :
+- Blocage apres 5 tentatives incorrectes : OK.
+- Refus du mot de passe correct pendant le blocage : OK.
+- Connexion apres expiration du blocage : OK.
+- Reinitialisation des tentatives : OK.
+
+Conclusion :
+La protection contre les tentatives repetees
+est fonctionnelle dans les scenarios testes.
+
+Limites :
+La limitation est appliquee par nom d'utilisateur.
+La limitation par adresse IP et la journalisation
+avancee restent des ameliorations futures.
+
+==================================================
+VALIDATION APRES CORRECTION - VERSION FINALE
+==================================================
+
+Correction implementee :
+- Limitation a 5 tentatives incorrectes par compte.
+- Blocage temporaire de 60 secondes.
+- Stockage des tentatives dans SQLite.
+- Reinitialisation du compteur apres connexion reussie.
+
+Resultats observes :
+- Blocage apres 5 tentatives incorrectes : OK.
+- Refus du mot de passe correct pendant le blocage : OK.
+- Connexion apres expiration du blocage : OK.
+- Reinitialisation des tentatives : OK.
+
+Conclusion :
+La protection contre les tentatives repetees
+est fonctionnelle dans les scenarios testes.
+
+Limites :
+La limitation est appliquee par nom d'utilisateur.
+La limitation par adresse IP et la journalisation
+avancee restent des ameliorations futures.

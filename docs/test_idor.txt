@@ -1,0 +1,44 @@
+
+Test de sécurité : IDOR
+Projet : SecureShare
+Version : Intermédiaire volontairement vulnérable
+
+Scénario :
+Alice dépose un fichier personnel (ID = 3).
+Bob se connecte avec son propre compte.
+Bob accède à /download/3.
+
+Résultat attendu (version sécurisée) :
+Accès refusé (404).
+
+Résultat observé (version vulnérable) :
+Bob peut télécharger le fichier d'Alice.
+
+Conclusion :
+Vulnérabilité IDOR confirmée.
+Cause : absence de vérification du propriétaire du fichier.
+
+Correction prévue dans la version finale :
+Vérifier que owner_id correspond à l'utilisateur connecté.
+
+==================================================
+VALIDATION APRES CORRECTION - VERSION FINALE
+==================================================
+
+Correction implémentée :
+Vérification de la propriété du fichier avec
+une requête SQL paramétrée :
+
+WHERE id = ? AND owner_id = ?
+
+Résultats observés :
+- Alice télécharge son propre fichier : HTTP 200.
+- Bob tente de télécharger le fichier d'Alice : HTTP 404.
+- Utilisateur non authentifié : redirection vers login.
+
+Conclusion :
+La vulnérabilité IDOR identifiée dans la version
+intermédiaire est corrigée dans les scénarios testés.
+
+Les tests automatisés confirment le contrôle
+des droits d'accès aux fichiers.

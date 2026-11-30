@@ -1,0 +1,38 @@
+# Environnement virtuel
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Base de données
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Fichiers locaux
+storage/
+
+# Clés privées et secrets
+*.key
+*.pem
+.env
+instance/
+
+# Fichiers temporaires
+.pytest_cache/
+
+.flask_secret
+
+
+# Exclusions supplementaires
+.env.*
+*.sqlite*
+*.crt
+*.cer
+*.pfx
+*.p12
+*.log
+*.tmp
+.vscode/
